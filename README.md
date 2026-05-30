@@ -130,6 +130,14 @@ The extension provides the following snippets (prefixes shown in parentheses):
 
 ## Release Notes
 
+### 0.5.0
+
+- **Initial Stable Release - Continuation of packer-powertools**
+- This is a continuation of the original [packer-powertools](https://github.com/szTheory/vscode-packer-powertools) extension which has been stale for 4+ years
+- All features from Phase 1: Modernization (TypeScript 5.x, VS Code API 1.85+, fixed deprecated APIs)
+- All features from Phase 2: Configuration settings, Outline View, Improved HCL Block Folding
+- All features from Phase 3: Autocomplete Suggestions, Quick Fixes, 9+ Packer Snippets, Improved Error Handling
+
 ### 0.4.0
 
 - **Phase 3 - Autocomplete, Quick Fixes, and Snippets:**
