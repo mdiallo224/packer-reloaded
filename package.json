@@ -1,0 +1,123 @@
+{
+  "name": "vscode-packer-reloaded",
+  "publisher": "szTheory",
+  "displayName": "Packer Reloaded",
+  "description": "Packer file formatting, inline validation, commands, syntax highlighting, code folding, autocomplete, and quick fixes",
+  "version": "0.3.0",
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "license": "SEE LICENSE IN LICENSE file",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/szTheory/vscode-packer-reloaded"
+  },
+  "homepage": "https://github.com/szTheory/vscode-packer-reloaded",
+  "icon": "images/icon.png",
+  "categories": [
+    "Formatters",
+    "Linters",
+    "Programming Languages",
+    "Snippets"
+  ],
+  "activationEvents": [
+    "onLanguage:packer",
+    "workspaceContains:**/*.pkr.hcl"
+  ],
+  "main": "./out/extension.js",
+  "contributes": {
+    "configuration": {
+      "type": "object",
+      "title": "Packer Reloaded",
+      "properties": {
+        "packerReloaded.packerPath": {
+          "type": "string",
+          "default": "packer",
+          "description": "Path to the Packer executable"
+        },
+        "packerReloaded.autoValidate": {
+          "type": "boolean",
+          "default": true,
+          "description": "Automatically validate on save"
+        }
+      }
+    },
+    "commands": [
+      {
+        "command": "packer.init",
+        "title": "Packer: init"
+      },
+      {
+        "command": "packer.build",
+        "title": "Packer: build"
+      },
+      {
+        "command": "packer.inspect",
+        "title": "Packer: inspect"
+      }
+    ],
+    "languages": [
+      {
+        "id": "packer",
+        "aliases": [
+          "Packer",
+          "packer"
+        ],
+        "extensions": [
+          ".pkr.hcl"
+        ],
+        "configuration": "./language-configuration.json"
+      }
+    ],
+    "grammars": [
+      {
+        "language": "packer",
+        "scopeName": "source.packer",
+        "path": "./syntaxes/packer.json"
+      }
+    ],
+    "snippets": [
+      {
+        "language": "packer",
+        "path": "./snippets/packer.json"
+      }
+    ],
+    "codeActions": [
+      {
+        "language": "packer",
+        "kind": "quickfix",
+        "provider": "packer-quickfix"
+      }
+    ],
+    "completionProviders": [
+      {
+        "language": "packer",
+        "triggerCharacters": [
+          ".",
+          "\"",
+          "'",
+          " ",
+          "="
+        ],
+        "resolveProvider": false
+      }
+    ]
+  },
+  "scripts": {
+    "vscode:prepublish": "npm run compile",
+    "compile": "tsc -p ./",
+    "watch": "tsc -watch -p ./",
+    "pretest": "npm run compile && npm run lint",
+    "lint": "eslint src --ext ts",
+    "test": "node ./out/test/runTest.js"
+  },
+  "devDependencies": {
+    "@types/vscode": "^1.85.0",
+    "@types/node": "^20.12.0",
+    "@typescript-eslint/eslint-plugin": "^7.0.0",
+    "@typescript-eslint/parser": "^7.0.0",
+    "eslint": "^8.57.0",
+    "glob": "^10.3.0",
+    "typescript": "^5.5.0"
+  }
+}

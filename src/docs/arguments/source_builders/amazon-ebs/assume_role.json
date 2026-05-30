@@ -1,0 +1,58 @@
+{
+  "role_arn": {
+    "type": "string",
+    "description": "Amazon Resource Name (ARN) of the IAM Role to assume.",
+    "url": "https://www.packer.io/plugins/builders/amazon/ebs#assume-role-configuration",
+    "required": false,
+    "shared_description": ""
+  },
+  "duration_seconds": {
+    "type": "int",
+    "description": "Number of seconds to restrict the assume role session duration.",
+    "url": "https://www.packer.io/plugins/builders/amazon/ebs#assume-role-configuration",
+    "required": false,
+    "shared_description": ""
+  },
+  "external_id": {
+    "type": "string",
+    "description": "The external ID to use when assuming the role. If omitted, no external ID is passed to the AssumeRole call.",
+    "url": "https://www.packer.io/plugins/builders/amazon/ebs#assume-role-configuration",
+    "required": false,
+    "shared_description": ""
+  },
+  "policy": {
+    "type": "string",
+    "description": "IAM Policy JSON describing further restricting permissions for the IAM Role being assumed.",
+    "url": "https://www.packer.io/plugins/builders/amazon/ebs#assume-role-configuration",
+    "required": false,
+    "shared_description": ""
+  },
+  "policy_arns": {
+    "type": "[]string",
+    "description": "Set of Amazon Resource Names (ARNs) of IAM Policies describing further restricting permissions for the IAM Role being",
+    "url": "https://www.packer.io/plugins/builders/amazon/ebs#assume-role-configuration",
+    "required": false,
+    "shared_description": ""
+  },
+  "session_name": {
+    "type": "string",
+    "description": "Session name to use when assuming the role.",
+    "url": "https://www.packer.io/plugins/builders/amazon/ebs#assume-role-configuration",
+    "required": false,
+    "shared_description": ""
+  },
+  "tags": {
+    "type": "map[string]string",
+    "description": "Map of assume role session tags.",
+    "url": "https://www.packer.io/plugins/builders/amazon/ebs#assume-role-configuration",
+    "required": false,
+    "shared_description": ""
+  },
+  "transitive_tag_keys": {
+    "type": "[]string",
+    "description": "Set of assume role session tag keys to pass to any subsequent sessions.",
+    "url": "https://www.packer.io/plugins/builders/amazon/ebs#assume-role-configuration",
+    "required": false,
+    "shared_description": ""
+  }
+}
