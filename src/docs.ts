@@ -53,12 +53,18 @@ import * as packer_functions from "./docs/functions.json";
 // Block names
 import * as blockname_provisioner_ansible from "./docs/blocknames/provisioner/ansible.json";
 import * as blockname_provisioner_ansible_local from "./docs/blocknames/provisioner/ansible-local.json";
+import * as blockname_provisioner_shell from "./docs/blocknames/provisioner/shell.json";
+import * as blockname_provisioner_shell_local from "./docs/blocknames/provisioner/shell-local.json";
+import * as blockname_provisioner_powershell from "./docs/blocknames/provisioner/powershell.json";
+import * as blockname_provisioner_chef_client from "./docs/blocknames/provisioner/chef-client.json";
 import * as blockname_source_amazon_ebs from "./docs/blocknames/source/amazon-ebs.json";
 import * as blockname_source_file from "./docs/blocknames/source/file.json";
 import * as blockname_source_null from "./docs/blocknames/source/null.json";
+import * as blockname_source_docker from "./docs/blocknames/source/docker.json";
 
 // Builder args
 import * as builder_file from "./docs/arguments/source_builders/file.json";
+import * as builder_docker from "./docs/arguments/source_builders/docker.json";
 import * as builder_ansible from "./docs/arguments/source_builders/ansible.json";
 import * as builder_ansible_local from "./docs/arguments/source_builders/ansible-local.json";
 import * as builder_amazon_ebs from "./docs/arguments/source_builders/amazon-ebs.json";
@@ -591,6 +597,9 @@ function getBuilderArg(
     case "file":
       arg = (builder_file as any)[argumentName];
       break;
+    case "docker":
+      arg = (builder_docker as any)[argumentName];
+      break;
   }
 
   return arg || baseArg;
@@ -623,6 +632,14 @@ function getBlockNameJSON(
           return blockname_provisioner_ansible;
         case "ansible-local":
           return blockname_provisioner_ansible_local;
+        case "shell":
+          return blockname_provisioner_shell;
+        case "shell-local":
+          return blockname_provisioner_shell_local;
+        case "powershell":
+          return blockname_provisioner_powershell;
+        case "chef-client":
+          return blockname_provisioner_chef_client;
         default:
           throw new Error(
             `Block name JSON for ${blockName} in block type ${blockType} not found`
@@ -636,6 +653,8 @@ function getBlockNameJSON(
           return blockname_source_file;
         case "null":
           return blockname_source_null;
+        case "docker":
+          return blockname_source_docker;
         default:
           throw new Error(
             `Block name JSON for ${blockName} in block type ${blockType} not found`

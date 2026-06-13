@@ -1,0 +1,541 @@
+{
+  "image": {
+    "type": "string",
+    "description": "The name of the image from which to create the container. This is the only required configuration for the Docker builder.",
+    "url": "https://www.packer.io/docs/builders/docker#image",
+    "required": true,
+    "shared_description": ""
+  },
+  "export_path": {
+    "type": "string",
+    "description": "The path where the exported container will be saved. This is used when you want to export the container to a tarball.",
+    "url": "https://www.packer.io/docs/builders/docker#export_path",
+    "required": false,
+    "shared_description": ""
+  },
+  "import_repo": {
+    "type": "string",
+    "description": "The name of the repository to import the image to. This is used when importing a tarball into Docker.",
+    "url": "https://www.packer.io/docs/builders/docker#import_repo",
+    "required": false,
+    "shared_description": ""
+  },
+  "import_tag": {
+    "type": "string",
+    "description": "The tag to apply to the imported image. Defaults to 'latest'.",
+    "url": "https://www.packer.io/docs/builders/docker#import_tag",
+    "required": false,
+    "shared_description": ""
+  },
+  "interactive": {
+    "type": "bool",
+    "description": "Enable stdin for the container. This is useful for interactive commands.",
+    "url": "https://www.packer.io/docs/builders/docker#interactive",
+    "required": false,
+    "shared_description": ""
+  },
+  "privileged": {
+    "type": "bool",
+    "description": "Give extended privileges to the container. Defaults to false.",
+    "url": "https://www.packer.io/docs/builders/docker#privileged",
+    "required": false,
+    "shared_description": ""
+  },
+  "ports": {
+    "type": "[]string",
+    "description": "A list of port mappings to expose. Each entry can be in the format 'host_port:container_port' or just 'container_port'.",
+    "url": "https://www.packer.io/docs/builders/docker#ports",
+    "required": false,
+    "shared_description": ""
+  },
+  "volumes": {
+    "type": "object",
+    "description": "A map of host directories to container directories to mount as volumes. Format: {\"host_path\": \"container_path\"}.",
+    "url": "https://www.packer.io/docs/builders/docker#volumes",
+    "required": false,
+    "shared_description": ""
+  },
+  "run_command": {
+    "type": "[]string",
+    "description": "The command to run when starting the container. This overrides the default CMD in the image.",
+    "url": "https://www.packer.io/docs/builders/docker#run_command",
+    "required": false,
+    "shared_description": ""
+  },
+  "commit": {
+    "type": "bool",
+    "description": "If true, Packer will commit the container to an image after the build instead of exporting it. This is useful for creating new images.",
+    "url": "https://www.packer.io/docs/builders/docker#commit",
+    "required": false,
+    "shared_description": ""
+  },
+  "change": {
+    "type": "[]string",
+    "description": "Apply Docker config changes to the image during commit. Format: 'COMMAND=value'.",
+    "url": "https://www.packer.io/docs/builders/docker#change",
+    "required": false,
+    "shared_description": ""
+  },
+  "force_kill": {
+    "type": "bool",
+    "description": "If true, the container will be forcefully killed instead of being gracefully stopped. Defaults to false.",
+    "url": "https://www.packer.io/docs/builders/docker#force_kill",
+    "required": false,
+    "shared_description": ""
+  },
+  "halt_timeout": {
+    "type": "string",
+    "description": "How long to wait for the container to halt before forcefully killing it. Example: '10s'.",
+    "url": "https://www.packer.io/docs/builders/docker#halt_timeout",
+    "required": false,
+    "shared_description": ""
+  },
+  "ssh_host_port": {
+    "type": "int",
+    "description": "The port on the host that SSH will be forwarded to. If not specified, a random port will be used.",
+    "url": "https://www.packer.io/docs/builders/docker#ssh_host_port",
+    "required": false,
+    "shared_description": ""
+  },
+  "ssh_port": {
+    "type": "int",
+    "description": "The port inside the container that SSH is running on. Defaults to 22.",
+    "url": "https://www.packer.io/docs/builders/docker#ssh_port",
+    "required": false,
+    "shared_description": ""
+  },
+  "ssh_username": {
+    "type": "string",
+    "description": "The username to use when connecting to the container via SSH.",
+    "url": "https://www.packer.io/docs/builders/docker#ssh_username",
+    "required": false,
+    "shared_description": ""
+  },
+  "ssh_password": {
+    "type": "string",
+    "description": "The password to use when connecting to the container via SSH.",
+    "url": "https://www.packer.io/docs/builders/docker#ssh_password",
+    "required": false,
+    "shared_description": ""
+  },
+  "ssh_skip_cert_check": {
+    "type": "bool",
+    "description": "If true, Packer will not verify the SSH certificate. Defaults to false.",
+    "url": "https://www.packer.io/docs/builders/docker#ssh_skip_cert_check",
+    "required": false,
+    "shared_description": ""
+  },
+  "ssh_insecure": {
+    "type": "bool",
+    "description": "If true, Packer will use insecure SSH authentication. Defaults to false.",
+    "url": "https://www.packer.io/docs/builders/docker#ssh_insecure",
+    "required": false,
+    "shared_description": ""
+  },
+  "ssh_disable_agent": {
+    "type": "bool",
+    "description": "If true, SSH agent forwarding will be disabled. Defaults to false.",
+    "url": "https://www.packer.io/docs/builders/docker#ssh_disable_agent",
+    "required": false,
+    "shared_description": ""
+  },
+  "ssh_handshake_attempts": {
+    "type": "int",
+    "description": "The number of times to attempt handshake with SSH. Defaults to 10.",
+    "url": "https://www.packer.io/docs/builders/docker#ssh_handshake_attempts",
+    "required": false,
+    "shared_description": ""
+  },
+  "ssh_pty": {
+    "type": "bool",
+    "description": "If true, a PTY will be allocated for SSH. Defaults to false.",
+    "url": "https://www.packer.io/docs/builders/docker#ssh_pty",
+    "required": false,
+    "shared_description": ""
+  },
+  "ssh_timeout": {
+    "type": "string",
+    "description": "The timeout for SSH connection. Example: '10m'.",
+    "url": "https://www.packer.io/docs/builders/docker#ssh_timeout",
+    "required": false,
+    "shared_description": ""
+  },
+  "skip_save": {
+    "type": "bool",
+    "description": "If true, the container will not be saved after the build. Defaults to false.",
+    "url": "https://www.packer.io/docs/builders/docker#skip_save",
+    "required": false,
+    "shared_description": ""
+  },
+  "skip_clean": {
+    "type": "bool",
+    "description": "If true, the container will not be cleaned up after the build. Defaults to false.",
+    "url": "https://www.packer.io/docs/builders/docker#skip_clean",
+    "required": false,
+    "shared_description": ""
+  },
+  "skip_tag": {
+    "type": "bool",
+    "description": "If true, the image will not be tagged. Defaults to false.",
+    "url": "https://www.packer.io/docs/builders/docker#skip_tag",
+    "required": false,
+    "shared_description": ""
+  },
+  "skip_stop": {
+    "type": "bool",
+    "description": "If true, the container will not be stopped after the build. Defaults to false.",
+    "url": "https://www.packer.io/docs/builders/docker#skip_stop",
+    "required": false,
+    "shared_description": ""
+  },
+  "token": {
+    "type": "string",
+    "description": "The token to use when authenticating with a Docker registry.",
+    "url": "https://www.packer.io/docs/builders/docker#token",
+    "required": false,
+    "shared_description": ""
+  },
+  "registry": {
+    "type": "string",
+    "description": "The Docker registry to use. Defaults to Docker Hub.",
+    "url": "https://www.packer.io/docs/builders/docker#registry",
+    "required": false,
+    "shared_description": ""
+  },
+  "login": {
+    "type": "bool",
+    "description": "If true, Packer will attempt to log in to the Docker registry. Defaults to false.",
+    "url": "https://www.packer.io/docs/builders/docker#login",
+    "required": false,
+    "shared_description": ""
+  },
+  "login_username": {
+    "type": "string",
+    "description": "The username to use when logging in to a Docker registry.",
+    "url": "https://www.packer.io/docs/builders/docker#login_username",
+    "required": false,
+    "shared_description": ""
+  },
+  "login_password": {
+    "type": "string",
+    "description": "The password to use when logging in to a Docker registry.",
+    "url": "https://www.packer.io/docs/builders/docker#login_password",
+    "required": false,
+    "shared_description": ""
+  },
+  "skip_login": {
+    "type": "bool",
+    "description": "If true, Packer will not attempt to log in to the Docker registry. Defaults to false.",
+    "url": "https://www.packer.io/docs/builders/docker#skip_login",
+    "required": false,
+    "shared_description": ""
+  },
+  "docker_server": {
+    "type": "string",
+    "description": "The Docker daemon server URL. Defaults to 'unix:///var/run/docker.sock'.",
+    "url": "https://www.packer.io/docs/builders/docker#docker_server",
+    "required": false,
+    "shared_description": ""
+  },
+  "network_mode": {
+    "type": "string",
+    "description": "The network mode for the container. Options: 'bridge', 'host', 'none', 'container:<name>', 'service:<name>'.",
+    "url": "https://www.packer.io/docs/builders/docker#network_mode",
+    "required": false,
+    "shared_description": ""
+  },
+  "networks": {
+    "type": "[]string",
+    "description": "A list of networks to connect the container to.",
+    "url": "https://www.packer.io/docs/builders/docker#networks",
+    "required": false,
+    "shared_description": ""
+  },
+  "device_requests": {
+    "type": "[]object",
+    "description": "Device requests for the container. Each object can have 'driver', 'count', 'capabilities', and 'device_ids' fields.",
+    "url": "https://www.packer.io/docs/builders/docker#device_requests",
+    "required": false,
+    "shared_description": ""
+  },
+  "labels": {
+    "type": "object",
+    "description": "Labels to apply to the container. Format: {\"key\": \"value\"}.",
+    "url": "https://www.packer.io/docs/builders/docker#labels",
+    "required": false,
+    "shared_description": ""
+  },
+  "env": {
+    "type": "object",
+    "description": "Environment variables to set in the container. Format: {\"KEY\": \"VALUE\"}.",
+    "url": "https://www.packer.io/docs/builders/docker#env",
+    "required": false,
+    "shared_description": ""
+  },
+  "config_file": {
+    "type": "string",
+    "description": "The path to the Docker configuration file to use for authentication.",
+    "url": "https://www.packer.io/docs/builders/docker#config_file",
+    "required": false,
+    "shared_description": ""
+  },
+  "ca_file": {
+    "type": "string",
+    "description": "The path to the CA certificate file for TLS communication with the Docker daemon.",
+    "url": "https://www.packer.io/docs/builders/docker#ca_file",
+    "required": false,
+    "shared_description": ""
+  },
+  "cert_file": {
+    "type": "string",
+    "description": "The path to the certificate file for TLS communication with the Docker daemon.",
+    "url": "https://www.packer.io/docs/builders/docker#cert_file",
+    "required": false,
+    "shared_description": ""
+  },
+  "key_file": {
+    "type": "string",
+    "description": "The path to the key file for TLS communication with the Docker daemon.",
+    "url": "https://www.packer.io/docs/builders/docker#key_file",
+    "required": false,
+    "shared_description": ""
+  },
+  "http_port": {
+    "type": "int",
+    "description": "The port on which the HTTP server will listen for file transfers. Defaults to a random port.",
+    "url": "https://www.packer.io/docs/builders/docker#http_port",
+    "required": false,
+    "shared_description": ""
+  },
+  "http_address": {
+    "type": "string",
+    "description": "The address on which the HTTP server will listen. Defaults to the container's IP.",
+    "url": "https://www.packer.io/docs/builders/docker#http_address",
+    "required": false,
+    "shared_description": ""
+  },
+  "memory": {
+    "type": "int",
+    "description": "Memory limit in bytes for the container.",
+    "url": "https://www.packer.io/docs/builders/docker#memory",
+    "required": false,
+    "shared_description": ""
+  },
+  "memory_swap": {
+    "type": "int",
+    "description": "Total memory limit (memory + swap) in bytes for the container.",
+    "url": "https://www.packer.io/docs/builders/docker#memory_swap",
+    "required": false,
+    "shared_description": ""
+  },
+  "cpu_shares": {
+    "type": "int",
+    "description": "CPU shares (relative weight) for the container.",
+    "url": "https://www.packer.io/docs/builders/docker#cpu_shares",
+    "required": false,
+    "shared_description": ""
+  },
+  "cpuset_cpus": {
+    "type": "string",
+    "description": "CPUs in which to allow execution (e.g., '0-3' or '0,1').",
+    "url": "https://www.packer.io/docs/builders/docker#cpuset_cpus",
+    "required": false,
+    "shared_description": ""
+  },
+  "user": {
+    "type": "string",
+    "description": "The user to run as inside the container.",
+    "url": "https://www.packer.io/docs/builders/docker#user",
+    "required": false,
+    "shared_description": ""
+  },
+  "domainname": {
+    "type": "string",
+    "description": "The domain name for the container.",
+    "url": "https://www.packer.io/docs/builders/docker#domainname",
+    "required": false,
+    "shared_description": ""
+  },
+  "hostname": {
+    "type": "string",
+    "description": "The hostname for the container.",
+    "url": "https://www.packer.io/docs/builders/docker#hostname",
+    "required": false,
+    "shared_description": ""
+  },
+  "mac_address": {
+    "type": "string",
+    "description": "The MAC address for the container.",
+    "url": "https://www.packer.io/docs/builders/docker#mac_address",
+    "required": false,
+    "shared_description": ""
+  },
+  "entrypoint": {
+    "type": "string",
+    "description": "The entrypoint for the container. Overrides the default ENTRYPOINT in the image.",
+    "url": "https://www.packer.io/docs/builders/docker#entrypoint",
+    "required": false,
+    "shared_description": ""
+  },
+  "working_dir": {
+    "type": "string",
+    "description": "The working directory for commands to run in.",
+    "url": "https://www.packer.io/docs/builders/docker#working_dir",
+    "required": false,
+    "shared_description": ""
+  },
+  "publish_all_ports": {
+    "type": "bool",
+    "description": "If true, all exposed ports will be mapped to host ports. Defaults to false.",
+    "url": "https://www.packer.io/docs/builders/docker#publish_all_ports",
+    "required": false,
+    "shared_description": ""
+  },
+  "dns": {
+    "type": "[]string",
+    "description": "A list of DNS servers to use in the container.",
+    "url": "https://www.packer.io/docs/builders/docker#dns",
+    "required": false,
+    "shared_description": ""
+  },
+  "dns_search": {
+    "type": "[]string",
+    "description": "A list of DNS search domains to use in the container.",
+    "url": "https://www.packer.io/docs/builders/docker#dns_search",
+    "required": false,
+    "shared_description": ""
+  },
+  "extra_hosts": {
+    "type": "[]string",
+    "description": "A list of extra hosts to add to /etc/hosts in the container.",
+    "url": "https://www.packer.io/docs/builders/docker#extra_hosts",
+    "required": false,
+    "shared_description": ""
+  },
+  "tmpfs": {
+    "type": "object",
+    "description": "A map of tmpfs mounts for the container. Format: {\"mount_path\": \"options\"}.",
+    "url": "https://www.packer.io/docs/builders/docker#tmpfs",
+    "required": false,
+    "shared_description": ""
+  },
+  "restart_policy": {
+    "type": "string",
+    "description": "The restart policy for the container. Options: 'no', 'always', 'on-failure', 'unless-stopped'.",
+    "url": "https://www.packer.io/docs/builders/docker#restart_policy",
+    "required": false,
+    "shared_description": ""
+  },
+  "restart_retries": {
+    "type": "int",
+    "description": "The number of retries for the restart policy.",
+    "url": "https://www.packer.io/docs/builders/docker#restart_retries",
+    "required": false,
+    "shared_description": ""
+  },
+  "healthcheck": {
+    "type": "object",
+    "description": "Health check configuration for the container. Can include test, interval, timeout, retries, and start_period.",
+    "url": "https://www.packer.io/docs/builders/docker#healthcheck",
+    "required": false,
+    "shared_description": ""
+  },
+  "security_opt": {
+    "type": "[]string",
+    "description": "A list of security options for the container.",
+    "url": "https://www.packer.io/docs/builders/docker#security_opt",
+    "required": false,
+    "shared_description": ""
+  },
+  "read_only": {
+    "type": "bool",
+    "description": "If true, mount the container's root filesystem as read only. Defaults to false.",
+    "url": "https://www.packer.io/docs/builders/docker#read_only",
+    "required": false,
+    "shared_description": ""
+  },
+  "shm_size": {
+    "type": "int",
+    "description": "The size of /dev/shm in bytes for the container.",
+    "url": "https://www.packer.io/docs/builders/docker#shm_size",
+    "required": false,
+    "shared_description": ""
+  },
+  "uts": {
+    "type": "string",
+    "description": "The UTS namespace mode for the container.",
+    "url": "https://www.packer.io/docs/builders/docker#uts",
+    "required": false,
+    "shared_description": ""
+  },
+  "pid_mode": {
+    "type": "string",
+    "description": "The PID namespace mode for the container. Options: 'host'.",
+    "url": "https://www.packer.io/docs/builders/docker#pid_mode",
+    "required": false,
+    "shared_description": ""
+  },
+  "sysctls": {
+    "type": "object",
+    "description": "A map of kernel parameters to set in the container. Format: {\"key\": \"value\"}.",
+    "url": "https://www.packer.io/docs/builders/docker#sysctls",
+    "required": false,
+    "shared_description": ""
+  },
+  "ulimits": {
+    "type": "[]object",
+    "description": "A list of ulimits to set in the container. Each object can have name, soft, and hard fields.",
+    "url": "https://www.packer.io/docs/builders/docker#ulimits",
+    "required": false,
+    "shared_description": ""
+  },
+  "container_labels": {
+    "type": "object",
+    "description": "Labels to apply to the container. Format: {\"key\": \"value\"}.",
+    "url": "https://www.packer.io/docs/builders/docker#container_labels",
+    "required": false,
+    "shared_description": ""
+  },
+  "image_cleanup": {
+    "type": "bool",
+    "description": "If true, Packer will remove all unused images after the build. Defaults to false.",
+    "url": "https://www.packer.io/docs/builders/docker#image_cleanup",
+    "required": false,
+    "shared_description": ""
+  },
+  "skip_push": {
+    "type": "bool",
+    "description": "If true, skip pushing the image to a registry. Defaults to false.",
+    "url": "https://www.packer.io/docs/builders/docker#skip_push",
+    "required": false,
+    "shared_description": ""
+  },
+  "skip_commit": {
+    "type": "bool",
+    "description": "If true, skip committing the container. Defaults to false.",
+    "url": "https://www.packer.io/docs/builders/docker#skip_commit",
+    "required": false,
+    "shared_description": ""
+  },
+  "skip_export": {
+    "type": "bool",
+    "description": "If true, skip exporting the container. Defaults to false.",
+    "url": "https://www.packer.io/docs/builders/docker#skip_export",
+    "required": false,
+    "shared_description": ""
+  },
+  "skip_import": {
+    "type": "bool",
+    "description": "If true, skip importing the image. Defaults to false.",
+    "url": "https://www.packer.io/docs/builders/docker#skip_import",
+    "required": false,
+    "shared_description": ""
+  },
+  "skip_force_kill": {
+    "type": "bool",
+    "description": "If true, skip forcefully killing the container. Defaults to false.",
+    "url": "https://www.packer.io/docs/builders/docker#skip_force_kill",
+    "required": false,
+    "shared_description": ""
+  }
+}

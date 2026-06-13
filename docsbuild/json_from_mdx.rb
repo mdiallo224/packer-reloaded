@@ -4,36 +4,60 @@
 
 require "json"
 require "optparse"
-# TODO: remove this
-require "pry"
+
+def extract_match(text:, pattern:, fallback: "")
+  match = pattern.match(text)
+  return fallback if match.nil?
+
+  match[1].to_s.strip
+end
 
 def get_first_paragraph(text:)
-  # text.split("\n\n")[1].gsub("\n", " ")
-  # Artifact BuilderId: `packer.file`
-  text.split("\n\n")[4].gsub("\n", " ")
+  # Grab the introductory paragraph right after the title.
+  desc = extract_match(
+    text: text,
+    pattern: /#\s+`[^`]+`\s+builder\s*\n\n(.+?)(?:\n\nArtifact\s+`BuilderId`|\n\n##\s+)/m
+  )
+
+  desc.gsub(/\s+/, " ").strip
 end
 
 def get_example(text:)
   example = {}
 
-  example[:description] = /## .*Example\n\n(.+)\<Tabs\>/ms.match(text)[1].strip
-  example[:code] = /```hcl\n(.+)```/ms.match(text)[1].strip
+  section = extract_match(
+    text: text,
+    pattern: /##\s+.*Example\s*\n\n(.+?)(?:\n\n##\s+Configuration\s+Reference|\z)/m
+  )
+
+  description = section.sub(/\n\n<Tabs>[\s\S]*/m, "").strip
+  code = extract_match(text: section, pattern: /```hcl\s*\n(.+?)\n```/m)
+
+  example[:description] = description
+  example[:code] = code
 
   example
 end
 
 def get_required_raw(text:)
-  /### Required:\n\n(.+)###/ms.match(text)[1].strip
+  extract_match(
+    text: text,
+    pattern: /###\s+Required:?\s*\n\n(.+?)(?:\n\n###\s+Optional:?\s*\n\n|\z)/m
+  )
 end
 
 def get_optional_raw(text:)
-  /### Optional:\n\n(.+)/ms.match(text)[1].strip
+  extract_match(text: text, pattern: /###\s+Optional:?\s*\n\n(.+)\z/m)
 end
 
 # rubocop:disable Metrics/MethodLength
 # rubocop:disable Metrics/AbcSize
 def parse_packer_args(raw_args_text:)
-  raw_args_text_split = raw_args_text.split("\n\n")
+  raw_args_text_split = raw_args_text
+    .gsub(/\n\s+\n/, "\n\n")
+    .split("\n\n")
+    .map(&:strip)
+    .reject(&:empty?)
 
   args = {}
 
@@ -50,12 +74,31 @@ def parse_packer_args(raw_args_text:)
   end
   # rubocop:enable Style/IfUnlessModifier
 
-  args[:items] = raw_args_text_split.map do |raw|
+  # Group trailing paragraphs onto the previous bullet item.
+  grouped = []
+  raw_args_text_split.each do |chunk|
+    if chunk.start_with?("- `")
+      grouped << chunk
+    elsif grouped.empty?
+      args[:shared_description] ||= ""
+      args[:shared_description] += " #{chunk}"
+    else
+      grouped[-1] += "\n\n#{chunk.gsub(/\s+/, " ")}"
+    end
+  end
+
+  args[:items] = grouped.filter_map do |raw|
     item = {}
 
-    item[:name] = /`(.+)`/ms.match(raw)[1]
-    item[:type] = /\((.+)\)/ms.match(raw)[1]
-    item[:description] = / - (.+)/ms.match(raw)[1].gsub("\n", " ").gsub(/\s+/, " ")
+    name = /^-\s+`([^`]+)`/m.match(raw)
+    next nil if name.nil?
+
+    type = /\(([^)]+)\)/m.match(raw)
+    description = / - (.+)$/m.match(raw)
+
+    item[:name] = name[1]
+    item[:type] = type ? type[1] : ""
+    item[:description] = description ? description[1].gsub("\n", " ").gsub(/\s+/, " ") : ""
 
     item
   end
@@ -87,10 +130,13 @@ contents = file.read
 doc = {}
 
 # Type
-doc[:type] = /Type: `(\w+)`/.match(contents)[1]
+doc[:type] = extract_match(text: contents, pattern: /#\s+`([^`]+)`\s+builder/m)
 
 # Artifact Builder ID
-doc[:artifact_builder_id] = /Artifact BuilderId: `([\w.]+)`/.match(contents)[1]
+doc[:artifact_builder_id] = extract_match(
+  text: contents,
+  pattern: /Artifact\s+`BuilderId`:\s+`([\w.]+)`/m
+)
 
 # Description
 doc[:description] = get_first_paragraph(text: contents)
@@ -105,8 +151,6 @@ doc[:required] = parse_packer_args(raw_args_text: required_raw)
 # Optional args
 optional_raw = get_optional_raw(text: contents)
 doc[:optional] = parse_packer_args(raw_args_text: optional_raw)
-
-pp doc
 
 output_path = filename.gsub("processors/", "").gsub("/scratch", "").gsub(".mdx", ".json")
 

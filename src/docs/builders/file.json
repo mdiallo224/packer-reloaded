@@ -1,7 +1,7 @@
 {
   "type": "file",
   "artifact_builder_id": "packer.file",
-  "description": "The `file` Packer builder is not really a builder, it just creates an artifact from a file. It can be used to debug post-processors without incurring high wait times.",
+  "description": "The `file` builder creates an artifact from a file. You can use it to debug post-processors without incurring long wait times.",
   "hcl_example": {
     "description": "Below is a fully functioning example. It create a file at `target` with the\nspecified `content`.",
     "code": "source \"file\" \"basic-example\" {\n  content =  \"Lorem ipsum dolor sit amet\"\n  target =  \"dummy_artifact\"\n}\n\nbuild {\n  sources = [\"sources.file.basic-example\"]\n}"

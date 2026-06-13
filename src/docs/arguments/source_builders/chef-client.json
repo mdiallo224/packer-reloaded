@@ -1,0 +1,198 @@
+{
+  "pause_before": {
+    "type": "duration",
+    "description": "Sleep for duration before execution. Example: '10s'.",
+    "url": "https://www.packer.io/docs/provisioners/chef-client",
+    "required": false,
+    "shared_description": ""
+  },
+  "max_retries": {
+    "type": "int",
+    "description": "Max times the provisioner will retry in case of failure. Defaults to zero (0).",
+    "url": "https://www.packer.io/docs/provisioners/chef-client",
+    "required": false,
+    "shared_description": ""
+  },
+  "only": {
+    "type": "[]string",
+    "description": "Only run the provisioner for listed builder(s) by name.",
+    "url": "https://www.packer.io/docs/provisioners/chef-client",
+    "required": false,
+    "shared_description": ""
+  },
+  "except": {
+    "type": "[]string",
+    "description": "Skip the provisioner for listed builder(s) by name.",
+    "url": "https://www.packer.io/docs/provisioners/chef-client",
+    "required": false,
+    "shared_description": ""
+  },
+  "override": {
+    "type": "object",
+    "description": "Override the builder with different settings for a specific builder.",
+    "url": "https://www.packer.io/docs/provisioners/chef-client",
+    "required": false,
+    "shared_description": ""
+  },
+  "timeout": {
+    "type": "duration",
+    "description": "If the provisioner takes more than the specified duration, the provisioner will timeout and fail. Example: '1h10m'.",
+    "url": "https://www.packer.io/docs/provisioners/chef-client",
+    "required": false,
+    "shared_description": ""
+  },
+  "run_list": {
+    "type": "[]string",
+    "description": "A list of recipes and/or roles to run. Required.",
+    "url": "https://www.packer.io/docs/provisioners/chef-client",
+    "required": true,
+    "shared_description": ""
+  },
+  "recipe_url": {
+    "type": "string",
+    "description": "URL of a tarball containing recipes to run. Optional.",
+    "url": "https://www.packer.io/docs/provisioners/chef-client",
+    "required": false,
+    "shared_description": ""
+  },
+  "node_name": {
+    "type": "string",
+    "description": "The name of the node. Defaults to the hostname of the machine.",
+    "url": "https://www.packer.io/docs/provisioners/chef-client",
+    "required": false,
+    "shared_description": ""
+  },
+  "server_url": {
+    "type": "string",
+    "description": "The URL of the Chef server. Required when using Chef Server.",
+    "url": "https://www.packer.io/docs/provisioners/chef-client",
+    "required": false,
+    "shared_description": ""
+  },
+  "client_key": {
+    "type": "string",
+    "description": "The path to the client key on the remote machine. Required when using Chef Server.",
+    "url": "https://www.packer.io/docs/provisioners/chef-client",
+    "required": false,
+    "shared_description": ""
+  },
+  "client_rb": {
+    "type": "string",
+    "description": "The path to a client.rb file on the remote machine.",
+    "url": "https://www.packer.io/docs/provisioners/chef-client",
+    "required": false,
+    "shared_description": ""
+  },
+  "environment": {
+    "type": "string",
+    "description": "The Chef environment to use.",
+    "url": "https://www.packer.io/docs/provisioners/chef-client",
+    "required": false,
+    "shared_description": ""
+  },
+  "json": {
+    "type": "object",
+    "description": "Additional attributes to pass to Chef. These will be added to the node object.",
+    "url": "https://www.packer.io/docs/provisioners/chef-client",
+    "required": false,
+    "shared_description": ""
+  },
+  "data_bags_path": {
+    "type": "string",
+    "description": "Path to a directory containing data bags.",
+    "url": "https://www.packer.io/docs/provisioners/chef-client",
+    "required": false,
+    "shared_description": ""
+  },
+  "environments_path": {
+    "type": "string",
+    "description": "Path to a directory containing environments.",
+    "url": "https://www.packer.io/docs/provisioners/chef-client",
+    "required": false,
+    "shared_description": ""
+  },
+  "roles_path": {
+    "type": "string",
+    "description": "Path to a directory containing roles.",
+    "url": "https://www.packer.io/docs/provisioners/chef-client",
+    "required": false,
+    "shared_description": ""
+  },
+  "provisioner_version": {
+    "type": "string",
+    "description": "The version of Chef to install. Defaults to the latest version.",
+    "url": "https://www.packer.io/docs/provisioners/chef-client",
+    "required": false,
+    "shared_description": ""
+  },
+  "skip_install": {
+    "type": "bool",
+    "description": "If true, skip Chef installation. Defaults to false.",
+    "url": "https://www.packer.io/docs/provisioners/chef-client",
+    "required": false,
+    "shared_description": ""
+  },
+  "chef_logging": {
+    "type": "bool",
+    "description": "If true, enable Chef logging. Defaults to false.",
+    "url": "https://www.packer.io/docs/provisioners/chef-client",
+    "required": false,
+    "shared_description": ""
+  },
+  "chef_log_level": {
+    "type": "string",
+    "description": "The log level for Chef. Options: 'auto', 'debug', 'info', 'warn', 'error'.",
+    "url": "https://www.packer.io/docs/provisioners/chef-client",
+    "required": false,
+    "shared_description": ""
+  },
+  "extra_arguments": {
+    "type": "[]string",
+    "description": "Additional arguments to pass to chef-client.",
+    "url": "https://www.packer.io/docs/provisioners/chef-client",
+    "required": false,
+    "shared_description": ""
+  },
+  "reboot": {
+    "type": "bool",
+    "description": "If true, allow Chef to reboot the system. Defaults to false.",
+    "url": "https://www.packer.io/docs/provisioners/chef-client",
+    "required": false,
+    "shared_description": ""
+  },
+  "reboot_timeout": {
+    "type": "duration",
+    "description": "How long to wait for the system to reboot. Example: '5m'.",
+    "url": "https://www.packer.io/docs/provisioners/chef-client",
+    "required": false,
+    "shared_description": ""
+  },
+  "chef_exit_code": {
+    "type": "int",
+    "description": "The exit code Chef should return to indicate a reboot is needed. Defaults to 42.",
+    "url": "https://www.packer.io/docs/provisioners/chef-client",
+    "required": false,
+    "shared_description": ""
+  },
+  "force_formatter": {
+    "type": "bool",
+    "description": "If true, use the formatted output. Defaults to false.",
+    "url": "https://www.packer.io/docs/provisioners/chef-client",
+    "required": false,
+    "shared_description": ""
+  },
+  "http_timeout": {
+    "type": "int",
+    "description": "HTTP timeout in seconds. Defaults to 30.",
+    "url": "https://www.packer.io/docs/provisioners/chef-client",
+    "required": false,
+    "shared_description": ""
+  },
+  "use_sudo": {
+    "type": "bool",
+    "description": "If true, use sudo when running Chef. Defaults to true on Linux.",
+    "url": "https://www.packer.io/docs/provisioners/chef-client",
+    "required": false,
+    "shared_description": ""
+  }
+}

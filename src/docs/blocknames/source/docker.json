@@ -1,0 +1,4 @@
+{
+  "description": "The Docker builder creates containers from Docker images. You can use it to build Docker images or run containers for testing and provisioning.",
+  "url": "https://www.packer.io/docs/builders/docker"
+}

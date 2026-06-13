@@ -1,0 +1,4 @@
+{
+  "description": "The shell provisioner executes shell scripts on the remote machine. You can use inline commands or specify a script file.",
+  "url": "https://www.packer.io/docs/provisioners/shell"
+}

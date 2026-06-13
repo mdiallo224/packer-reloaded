@@ -1,5 +1,7 @@
 #!/usr/bin/env bash
 
+set -euo pipefail
+
 echo "----------------------"
 echo "Running post-processor"
 echo "----------------------"
@@ -8,7 +10,15 @@ echo "----------------------"
 mkdir -p ../docs/builders
 
 # Process the builder .mdx doc files
-for file in processors/builders/scratch/*.mdx; do
+shopt -s nullglob
+files=(processors/builders/scratch/*.mdx)
+
+if [ ${#files[@]} -eq 0 ]; then
+  echo "No builder mdx files found in processors/builders/scratch"
+  exit 1
+fi
+
+for file in "${files[@]}"; do
   # echo "$file"
 
   # echo "output_for_$file" >"../../../../docs/builders/$file"

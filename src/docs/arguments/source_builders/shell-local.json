@@ -1,0 +1,121 @@
+{
+  "pause_before": {
+    "type": "duration",
+    "description": "Sleep for duration before execution. Example: '10s'.",
+    "url": "https://www.packer.io/docs/provisioners/shell-local",
+    "required": false,
+    "shared_description": ""
+  },
+  "max_retries": {
+    "type": "int",
+    "description": "Max times the provisioner will retry in case of failure. Defaults to zero (0).",
+    "url": "https://www.packer.io/docs/provisioners/shell-local",
+    "required": false,
+    "shared_description": ""
+  },
+  "only": {
+    "type": "[]string",
+    "description": "Only run the provisioner for listed builder(s) by name.",
+    "url": "https://www.packer.io/docs/provisioners/shell-local",
+    "required": false,
+    "shared_description": ""
+  },
+  "except": {
+    "type": "[]string",
+    "description": "Skip the provisioner for listed builder(s) by name.",
+    "url": "https://www.packer.io/docs/provisioners/shell-local",
+    "required": false,
+    "shared_description": ""
+  },
+  "override": {
+    "type": "object",
+    "description": "Override the builder with different settings for a specific builder.",
+    "url": "https://www.packer.io/docs/provisioners/shell-local",
+    "required": false,
+    "shared_description": ""
+  },
+  "timeout": {
+    "type": "duration",
+    "description": "If the provisioner takes more than the specified duration, the provisioner will timeout and fail. Example: '1h10m'.",
+    "url": "https://www.packer.io/docs/provisioners/shell-local",
+    "required": false,
+    "shared_description": ""
+  },
+  "inline": {
+    "type": "[]string",
+    "description": "Inline shell commands to execute on the local machine.",
+    "url": "https://www.packer.io/docs/provisioners/shell-local",
+    "required": false,
+    "shared_description": ""
+  },
+  "inline_shebang": {
+    "type": "string",
+    "description": "The shebang line to use for inline commands. Defaults to '#!/bin/sh'.",
+    "url": "https://www.packer.io/docs/provisioners/shell-local",
+    "required": false,
+    "shared_description": ""
+  },
+  "script": {
+    "type": "string",
+    "description": "The path to a script to execute locally.",
+    "url": "https://www.packer.io/docs/provisioners/shell-local",
+    "required": false,
+    "shared_description": ""
+  },
+  "scripts": {
+    "type": "[]string",
+    "description": "A list of paths to scripts to execute locally.",
+    "url": "https://www.packer.io/docs/provisioners/shell-local",
+    "required": false,
+    "shared_description": ""
+  },
+  "execute_command": {
+    "type": "string",
+    "description": "The command to execute the script. The script path will be substituted for {{ .Path }}.",
+    "url": "https://www.packer.io/docs/provisioners/shell-local",
+    "required": false,
+    "shared_description": ""
+  },
+  "environment_vars": {
+    "type": "[]string",
+    "description": "A list of environment variables to set before executing the script. Format: 'KEY=value'.",
+    "url": "https://www.packer.io/docs/provisioners/shell-local",
+    "required": false,
+    "shared_description": ""
+  },
+  "environment_var_file": {
+    "type": "string",
+    "description": "Path to a file containing environment variables in KEY=value format.",
+    "url": "https://www.packer.io/docs/provisioners/shell-local",
+    "required": false,
+    "shared_description": ""
+  },
+  "start_retry_timeout": {
+    "type": "duration",
+    "description": "How long to wait for the provisioner to start. Example: '30s'.",
+    "url": "https://www.packer.io/docs/provisioners/shell-local",
+    "required": false,
+    "shared_description": ""
+  },
+  "quiet": {
+    "type": "bool",
+    "description": "If true, do not print the script output to the console. Defaults to false.",
+    "url": "https://www.packer.io/docs/provisioners/shell-local",
+    "required": false,
+    "shared_description": ""
+  },
+  "expect_disconnect": {
+    "type": "bool",
+    "description": "If true, expect the SSH connection to disconnect during script execution. Defaults to false.",
+    "url": "https://www.packer.io/docs/provisioners/shell-local",
+    "required": false,
+    "shared_description": ""
+  },
+  "remote_cmd": {
+    "type": "string",
+    "description": "Command to run locally that will accept stdin and provide stdout/stderr for the remote command.",
+    "url": "https://www.packer.io/docs/provisioners/shell-local",
+    "required": false,
+    "shared_description": ""
+  }
+}

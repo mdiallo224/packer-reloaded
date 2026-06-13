@@ -1,0 +1,4 @@
+{
+  "description": "The Chef client provisioner runs Chef client on the remote machine to configure it using Chef recipes and cookbooks.",
+  "url": "https://www.packer.io/docs/provisioners/chef-client"
+}

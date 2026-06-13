@@ -1,0 +1,4 @@
+{
+  "description": "The PowerShell provisioner executes PowerShell scripts on the remote Windows machine. You can use inline commands or specify a script file.",
+  "url": "https://www.packer.io/docs/provisioners/powershell"
+}
